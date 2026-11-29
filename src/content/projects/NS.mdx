@@ -1,59 +1,140 @@
 ---
 title: 'Detecting Reheated Neutron Stars with Next-Generation Telescopes'
-description: 'A project to determine the feasibility of detecting old, reheated neutron stars with optical telescopes like JWST, ELT, and TMT.'
+description: 'Investigating the detectability of old, reheated neutron stars with next-generation telescopes and developing empirical models for exposure time predictions.'
 publishDate: 'Oct 12 2025'
-tags: ['research', 'neutron stars', 'JWST', 'astrophysics']
+tags: ['research', 'neutron stars', 'JWST', 'astrophysics', 'dark matter', 'Mathematica']
 featuredImage: '/images/project/NS1.jpeg'
-excerpt: 'This project, published in PRD as an Editors’ Suggestion, explores how next-generation telescopes could detect old neutron stars reheated by dark matter capture or other astrophysical mechanisms.'
+excerpt: 'Published in Physical Review D as an Editors’ Suggestion, this project explores the detectability of reheated neutron stars and develops computational tools to investigate their observational prospects.'
 order: 1
 ---
 
-This project, proposed by my supervisor Dr. Nirmal Raj and published in *Physical Review D*, investigates a fascinating question: **What if "dead" neutron stars aren't truly cold?** While they cool down over millions of years, various mechanisms—like **dark matter capture** or **crust cracking**—could reheat them. These reheated stars would glow faintly in optical and infrared light, making them potential targets for powerful new telescopes.
+This was my first research project, which I began in 2023 under the supervision of Prof. Nirmal Raj at the Indian Institute of Science (IISc).
 
+Our work, published in *Physical Review D*, investigates a fascinating question.
 
-## The Challenge: Hubble's Upper Bounds
+**What if old neutron stars are not truly cold?**
 
-Detecting the faint thermal glow of old, isolated neutron stars is incredibly difficult. Landmark studies using the Hubble Space Telescope placed **upper limits** on their temperature, confirming that they are extremely cold. This established a significant challenge: standard, old neutron stars are simply too faint to see. Our project aimed to determine if *reheated* neutron stars could cross this threshold of detectability.
+Although neutron stars cool over millions of years, mechanisms such as **dark matter capture** and **crust cracking** could reheat them. These reheated stars would emit faint thermal radiation in the optical and infrared bands, making them potential targets for next-generation telescopes.
 
-## Our Approach: Turning Telescopes into Thermometers
+## The Challenge of Detecting Old Neutron Stars
 
-Our plan was to calculate the maximum distance at which next-generation telescopes like **JWST, ELT, and TMT** could detect a reheated neutron star.
+Detecting the faint thermal emission of old, isolated neutron stars is incredibly challenging. Previous observations using the Hubble Space Telescope placed upper limits on their surface temperatures.
 
-My primary contribution was using the **JWST Exposure Time Calculator (ETC)** to determine the observable flux for different scenarios. We found that for a signal-to-noise ratio (SNR) of 2 and exposure times of 10<sup>4</sup>, 10<sup>5</sup>, and 10<sup>6</sup> seconds, these telescopes could detect these faint objects from incredibly far away.
+With the improved sensitivity of telescopes such as the James Webb Space Telescope (JWST), the Extremely Large Telescope (ELT), and the Thirty Meter Telescope (TMT), we wanted to investigate whether these temperature limits could be improved and whether reheated neutron stars could be detected directly.
 
-Using these flux values, we calculated the maximum observable distances.
+## Our Approach
 
-## Finding Candidates
+Our objective was to determine the maximum distance at which these telescopes could detect a reheated neutron star of a given temperature.
 
-With our detection distances established, we knew that radio telescopes could easily pinpoint neutron stars within this range. Thanks to a powerful script written by my friend **Jasnoor Singh**, we were able to process data from pulsar surveys using a DM (Dispersion Measure) model. This allowed us to identify a list of known neutron stars with distances **less than 1000 parsecs**—our list of potential candidates for observation.
+Using their Exposure Time Calculators (ETCs), we investigated the relationship between observable flux, exposure time, and signal-to-noise ratio (SNR).
+
+We considered exposure times of 10<sup>4</sup>, 10<sup>5</sup>, and 10<sup>6</sup> seconds at a target SNR of 2, identifying suitable observational filters and estimating the corresponding detection distances.
+
+## My Contribution
+
+While working with the JWST Exposure Time Calculator, I realized that repeatedly running the calculator for different observational configurations was time-consuming.
+
+This motivated me to investigate whether its outputs could be modeled empirically.
+
+I systematically varied three observational parameters.
+
+- **Integrations per exposure**
+- **Groups per integration**
+- **Number of dithers**
+
+For each configuration, I recorded the corresponding exposure times and SNRs. Using Mathematica, I studied their relationships, tested different fitting functions, and compared the empirical predictions with the calculator outputs.
+
+This allowed me to develop an empirical model for estimating the exposure required to achieve a target SNR without repeatedly running the calculator.
+
+The exercise was particularly interesting to me because it involved identifying numerical patterns, constructing mathematical models, and testing their predictive capabilities against independent calculator outputs.
+
+## Computational Analysis
+
+The following notebooks contain some of my original exploratory calculations, empirical fits, and numerical experiments carried out during this project.
+
+### 1. Empirical Modeling and Numerical Experiments
+
+This notebook contains exploratory calculations, numerical fitting, SNR predictions, and comparisons between calculated and actual SNR values.
+
+<a href="/assets/files/neutron-stars/empirical-modeling.nb" class="button" download>
+  Download Mathematica Notebook
+</a>
+
+### 2. Integration, Group and Dither Analysis
+
+A more structured investigation of how different JWST observational configurations affect exposure time and SNR.
+
+The notebook is divided into three main tests.
+
+- Varying integrations per exposure.
+- Varying groups per integration.
+- Varying the number of dithers.
+
+It contains numerical data, plots, empirical fitting functions, and comparisons between different models.
+
+<a href="/assets/files/neutron-stars/integration-group-dither-analysis.nb" class="button" download>
+  Download Mathematica Notebook
+</a>
+
+### 3. Exposure Time and SNR Curve Fitting
+
+This notebook contains exploratory plots and fits investigating the relationship between integrations, exposure time, and SNR.
+
+It also illustrates the process of comparing different empirical fitting functions with the numerical data obtained from the calculator.
+
+<a href="/assets/files/neutron-stars/exposure-time-snr-fits.nb" class="button" download>
+  Download Mathematica Notebook
+</a>
+
+> **Note:** These are original research notebooks written in Mathematica 13.2. They contain exploratory calculations and saved outputs rather than a polished software package. Some calculations depend on external spreadsheets and may require updating the original file paths before execution.
+
+## Finding Potential Candidates
+
+With the detection distances established, we began identifying known neutron stars that could be potential observational targets.
+
+Using a script developed by my friend **Jasnoor Singh**, we processed pulsar survey data and used a dispersion measure (DM) model to estimate their distances.
+
+This allowed us to identify a list of known neutron stars located within 1000 parsecs for further consideration.
 
 ## Results and Publication
 
-Our analysis demonstrated a strong scientific case for using future telescope time to hunt for these reheated neutron stars. The work resulted in a paper published in **Physical Review D**, which was also selected as an **Editors' Suggestion** and featured on the **IISc website**.
+One of our key findings was that JWST-NIRCam could tighten the existing temperature upper limit on the coldest known neutron star from approximately **33,000 K to 20,000 K**.
 
-### Links & Resources
+Our analysis demonstrated the potential of next-generation telescopes to probe the thermal properties of old neutron stars and investigate possible reheating mechanisms, including dark matter capture.
+
+The work was published in **Physical Review D** as an **Editors' Suggestion** and was also featured on the official IISc website.
+
+I presented this research as a poster at the *Frontiers in Particle Physics* conference at IISc.
+
+## Links & Resources
 
 <a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.109.123040" class="button" target="_blank" rel="noopener noreferrer">
   Read the Paper in PRD
 </a>
+
 <a href="https://iisc.ac.in/turning-telescopes-into-thermometers-for-neutron-stars/" class="button" target="_blank" rel="noopener noreferrer">
   View IISc Feature Article
 </a>
+
 <a href="/assets/images/projects/poster.jpeg" class="button" target="_blank" rel="noopener noreferrer">
   View Conference Poster
 </a>
 
 <br />
 
-![Our project group: myself, my partner Prajwal, and our supervisor Prof. Nirmal Raj.](/assets/images/projects/group.jpeg)
+![Our project group, myself, my partner Prajwal, and our supervisor Prof. Nirmal Raj.](/assets/images/projects/group.jpeg)
 
-This work taught me a great deal about the realities of research; it’s not always a single "Eureka" moment, but a steady process of calculation, collaboration, and perseverance.
+## What I Learned
+
+Being my first research project, this experience taught me a great deal about the realities of scientific research. It is not always a single "Eureka" moment, but a steady process of asking questions, testing ideas, revisiting calculations, collaborating with others, and learning from unsuccessful approaches.
+
+Through this project, I discovered how much I enjoy connecting theory with observations and developing the tools to bridge the two.
+
+The more I learned about neutron stars, the more curious I became about the physics governing compact objects, particularly how gravity shapes their properties and behaviour. This curiosity eventually led me towards black hole perturbation theory and gravitational physics.
 
 This was a pleasure to work on with one of the coolest professors I have met.
 
-
-
-
 <blockquote class="clean-quote">
-  "If it wasn't for the stars, we would not be here."         – Jocelyn Bell Burnell
+  "If it wasn't for the stars, we would not be here."
+  – Jocelyn Bell Burnell
 </blockquote>

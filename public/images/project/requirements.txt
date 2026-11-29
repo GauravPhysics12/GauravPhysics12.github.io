@@ -1,0 +1,5 @@
+numpy
+scipy
+pycbc
+lalsuite
+dynesty
