@@ -44,58 +44,51 @@ I systematically varied three observational parameters.
 
 For each configuration, I recorded the corresponding exposure times and SNRs. Using Mathematica, I studied their relationships, tested different fitting functions, and compared the empirical predictions with the calculator outputs.
 
-This allowed me to develop an empirical model for estimating the exposure required to achieve a target SNR without repeatedly running the calculator.
+I developed and validated an empirical model for estimating the exposure required to achieve a target SNR without repeatedly running the calculator.
 
-The exercise was particularly interesting to me because it involved identifying numerical patterns, constructing mathematical models, and testing their predictive capabilities against independent calculator outputs.
+What I particularly enjoyed about this exercise was identifying numerical patterns, constructing mathematical models, and testing their predictive capabilities against the calculator outputs.
 
-## Computational Analysis
+## Computational Analysis and Research Notebooks
 
-The following Mathematica notebooks contain my original research
-calculations, exploratory analyses, empirical fits, and numerical
-experiments conducted during this project.
+The following Mathematica notebooks contain some of my original research calculations, exploratory analyses, empirical fits, and numerical experiments conducted during this project.
+
+I am making these notebooks available for anyone interested in exploring the computational aspects of this work.
 
 ### 1. Empirical Modeling and Numerical Experiments
 
-Contains numerical calculations, empirical fitting functions,
-SNR predictions, and comparisons with the Exposure Time
-Calculator outputs.
+This notebook contains exploratory calculations, numerical fitting, SNR predictions, and comparisons with the Exposure Time Calculator outputs.
 
-<a href="/images/project/Project%20work.nb" class="button" download>
-  Download Mathematica Notebook
+<a href="/images/project/Project%20work.nb" class="button" download="Project work.nb">
+  Download Mathematica Notebook (.nb)
 </a>
 
 ### 2. Integration, Group and Dither Analysis
 
-Investigates how different observational configurations,
-including integrations, groups, and dithers, affect exposure
-time and SNR.
+This notebook investigates how different observational configurations affect exposure time and SNR.
 
-<a href="/images/project/Project%20work.%20Graphs%20(1).nb" class="button" download>
-  Download Mathematica Notebook
+The analysis includes:
+
+- Varying integrations per exposure.
+- Varying groups per integration.
+- Varying the number of dithers.
+- Constructing and comparing empirical fitting functions.
+- Visualizing the dependence of SNR on observational parameters.
+
+<a href="/images/project/Project%20work.%20Graphs%20%281%29.nb" class="button" download="Project work. Graphs (1).nb">
+  Download Mathematica Notebook (.nb)
 </a>
 
 ### 3. Exposure Time and SNR Curve Fitting
 
-Contains exploratory plots and empirical fits investigating
-the relationship between exposure time, integrations, and SNR.
+This notebook contains exploratory plots and empirical fits investigating the relationships between integrations, exposure time, and SNR.
 
-<a href="/images/project/Graphs.nb" class="button" download>
-  Download Mathematica Notebook
+It also illustrates the process of comparing different fitting functions against numerical data obtained from the Exposure Time Calculator.
+
+<a href="/images/project/Graphs.nb" class="button" download="Graphs.nb">
+  Download Mathematica Notebook (.nb)
 </a>
 
-### 4. Python Dependencies
-
-A list of Python dependencies used in my GW research,
-including NumPy, SciPy, PyCBC, LALSuite, and Dynesty.
-
-<a href="/images/project/requirements.txt" class="button" download>
-  Download requirements.txt
-</a>
-
-> **Note:** The Mathematica notebooks contain original exploratory
-> research calculations and saved outputs. Some calculations rely
-> on external spreadsheets and may require updating file paths
-> before execution.
+> **Note:** These are original research notebooks containing exploratory calculations, numerical experiments, and saved outputs rather than a polished software package. Some calculations depend on external spreadsheets and may require updating the original file paths before execution. The notebooks can be opened using Wolfram Mathematica.
 
 ## Finding Potential Candidates
 
@@ -103,7 +96,7 @@ With the detection distances established, we began identifying known neutron sta
 
 Using a script developed by my friend **Jasnoor Singh**, we processed pulsar survey data and used a dispersion measure (DM) model to estimate their distances.
 
-This allowed us to identify a list of known neutron stars located within 1000 parsecs for further consideration.
+This allowed us to identify a list of known neutron stars located within **1000 parsecs** for further consideration.
 
 ## Results and Publication
 
@@ -139,7 +132,7 @@ Being my first research project, this experience taught me a great deal about th
 
 Through this project, I discovered how much I enjoy connecting theory with observations and developing the tools to bridge the two.
 
-The more I learned about neutron stars, the more curious I became about the physics governing compact objects, particularly how gravity shapes their properties and behaviour. This curiosity eventually led me towards black hole perturbation theory and gravitational physics.
+The more I learned about neutron stars, the more curious I became about the physics governing these objects, particularly how gravity shapes their properties and behaviour. This curiosity eventually led me towards black hole perturbation theory and gravitational physics.
 
 This was a pleasure to work on with one of the coolest professors I have met.
 
