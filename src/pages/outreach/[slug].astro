@@ -1,0 +1,69 @@
+---
+import { Container } from '@components/odyssey-theme';
+import Layout from '../../layouts/Page.astro';
+import { outreach, hasOutreachImage } from '../../data/outreach.js';
+
+export function getStaticPaths() {
+  return outreach.map(event => ({ params: { slug: event.slug }, props: { event } }));
+}
+const { event } = Astro.props;
+---
+<Layout>
+  <Container>
+    <article class="post">
+      <a class="back" href="/outreach/">&larr; All Outreach</a>
+      <header class="post-header">
+        <p class="eyebrow">{event.category}</p>
+        <h1>{event.title}</h1>
+        <p class="subtitle">{event.description}</p>
+        <div class="tags">{event.tags.map(tag => <span>{tag}</span>)}</div>
+      </header>
+      {hasOutreachImage(event.featuredImage) && (
+        <figure class="hero-image">
+          <a href={event.featuredImage.src}><img src={event.featuredImage.src} alt={event.featuredImage.alt} /></a>
+          <figcaption>{event.featuredImage.caption}</figcaption>
+        </figure>
+      )}
+      <div class="prose">
+        <p class="intro">{event.intro}</p>
+        {event.sections.map((section, i) => (
+          <section class="story-section">
+            <p class="chapter">Part {String(i + 1).padStart(2, '0')}</p>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+            {'image' in section && hasOutreachImage(section.image) && (
+              <figure class="section-image">
+                <a href={section.image.src}><img loading="lazy" src={section.image.src} alt={section.image.alt} /></a>
+                <figcaption>{section.image.caption}</figcaption>
+              </figure>
+            )}
+          </section>
+        ))}
+        <div class="closing"><h2>Beyond the research</h2><p>{event.closing}</p></div>
+      </div>
+    </article>
+  </Container>
+</Layout>
+<style>
+  .post { padding-bottom:5rem; }
+  .back { display:inline-block; margin-top:2rem; color:var(--theme-on-bg-muted); text-decoration:none; }
+  .back:hover { color:var(--theme-primary); }
+  .post-header { text-align:center; margin:3rem auto; max-width:850px; }
+  .eyebrow,.chapter { color:var(--theme-primary); text-transform:uppercase; font-size:.78rem; letter-spacing:.1em; font-weight:700; }
+  h1 { font-size:clamp(2.25rem,5vw,3.5rem); margin:.75rem 0; }
+  .subtitle { color:var(--theme-on-bg-muted); line-height:1.7; }
+  .tags { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1.25rem; }
+  .tags span { font-size:.75rem; padding:.3rem .7rem; border:1px solid var(--theme-border); border-radius:var(--theme-button-border-radius); }
+  figure { margin:2rem auto; }
+  figure img { display:block; width:100%; height:auto; border-radius:var(--theme-shape-radius); }
+  .hero-image { max-width:980px; }
+  .section-image { max-width:470px; }
+  figcaption { text-align:center; color:var(--theme-on-bg-muted); font-size:.85rem; margin-top:.75rem; }
+  .prose { max-width:800px; margin:auto; }
+  .prose p { line-height:1.85; color:var(--theme-on-bg-muted); }
+  .prose .chapter { color:var(--theme-primary); margin-bottom:.4rem; }
+  .intro { font-size:1.14rem; }
+  .story-section { margin:3rem 0; padding-top:1.5rem; border-top:1px solid var(--theme-border); }
+  h2 { font-size:clamp(1.5rem,3vw,2rem); margin:0 0 1rem; }
+  .closing { border:1px solid var(--theme-border); border-radius:var(--theme-shape-radius); background:var(--theme-surface-1); padding:1.75rem; }
+</style>
