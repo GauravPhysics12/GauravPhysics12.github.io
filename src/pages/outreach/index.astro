@@ -1,0 +1,44 @@
+---
+import { Container } from '@components/odyssey-theme';
+import Layout from '../../layouts/Page.astro';
+import { outreach, hasOutreachImage } from '../../data/outreach.js';
+---
+<Layout>
+  <Container>
+    <header class="page-hero">
+      <p class="eyebrow">Science beyond the classroom</p>
+      <h1>Science Communication &amp; Outreach</h1>
+      <p>I enjoy sharing physics through public talks, hands-on experiments and conversations. This is a collection of activities that bring scientific ideas beyond research papers and into everyday life.</p>
+    </header>
+    <section class="outreach-grid" aria-label="Outreach activities">
+      {outreach.map((event) => (
+        <a href={`/outreach/${event.slug}/`} class="outreach-card">
+          {hasOutreachImage(event.featuredImage) && <img class="cover" src={event.featuredImage.src} alt={event.featuredImage.alt} />}
+          <div class="card-body">
+            <p class="eyebrow">{event.category}</p>
+            <h2>{event.title}</h2>
+            <p>{event.description}</p>
+            <div class="tags">{event.tags.map(tag => <span>{tag}</span>)}</div>
+            <span class="read-more">Read about the talk &rarr;</span>
+          </div>
+        </a>
+      ))}
+    </section>
+  </Container>
+</Layout>
+<style>
+  .page-hero { text-align:center; padding:5rem 1rem 3rem; }
+  .page-hero h1 { font-size:clamp(2.25rem,5vw,3.25rem); margin:.75rem 0; }
+  .page-hero > p:not(.eyebrow) { color:var(--theme-on-bg-muted); max-width:720px; margin:auto; line-height:1.75; }
+  .eyebrow { color:var(--theme-primary); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+  .outreach-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:2rem; margin:1rem auto 5rem; max-width:1000px; }
+  .outreach-card { display:flex; flex-direction:column; background:linear-gradient(160deg,var(--theme-surface-1),var(--theme-bg-elevated)); border:1px solid var(--theme-border); border-radius:var(--theme-shape-radius); overflow:hidden; color:var(--theme-on-bg); text-decoration:none; transition:transform var(--theme-transition),border-color var(--theme-transition); }
+  .outreach-card:hover { transform:translateY(-4px); border-color:var(--theme-primary); }
+  .cover { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; border-bottom:1px solid var(--theme-border); }
+  .card-body { padding:1.75rem; }
+  .card-body h2 { margin:.6rem 0; font-size:1.65rem; }
+  .card-body > p:not(.eyebrow) { color:var(--theme-on-bg-muted); line-height:1.7; }
+  .tags { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.25rem 0; }
+  .tags span { font-size:.75rem; padding:.3rem .7rem; border:1px solid var(--theme-border); border-radius:var(--theme-button-border-radius); }
+  .read-more { color:var(--theme-primary); font-weight:700; font-size:.9rem; }
+</style>
